@@ -1,0 +1,110 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/workbooks",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/workbooks/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/testimonials/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/life-in-abundance",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/life-in-abundance/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/must-read-books-review",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/must-read-books-review/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/the-abc-files",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/the-abc-files/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/the-abundance-show",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/the-abundance-show/",
+      "destination": "/resources/",
+      "permanent": true
+    },
+    {
+      "source": "/b",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/b/",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/b/:rest([a-z0-9][a-z0-9/-]*)",
+      "destination": "/:rest",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(.*)\\.vercel\\.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    }
+  ]
+}

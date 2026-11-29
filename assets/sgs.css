@@ -1,0 +1,70 @@
+/* The Standing Gap Score: test and results (brand colours only: navy, gold, white) */
+.d-none{display:none!important}
+.sgs-wizard{padding-block:clamp(40px,6vw,72px) 150px;min-height:70vh}
+.sgs-step{display:none}
+.sgs-step.active{display:block}
+.sgs-progress{position:sticky;top:78px;z-index:20;background:#fff;padding:14px 0 10px;margin-bottom:34px}
+.sgs-track{height:8px;background:#E9EBEF;border-radius:8px;overflow:hidden}
+.sgs-fill,.sgs-dim-fill{height:100%;width:0;background:var(--gold);border-radius:8px;transition:width .3s}
+.sgs-progress-meta{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font:500 .84rem/1.3 var(--head)}
+.sgs-progress-meta b{color:var(--navy)}
+.sgs-panel{background:#fff;border:1px solid #E4E2DC;border-radius:16px;padding:clamp(22px,4vw,44px);margin-top:40px}
+.sgs-resume{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;background:#FBF8F1;border:1px solid var(--gold);border-radius:12px;padding:18px;margin-bottom:26px}
+.sgs-resume b,.sgs-resume span{display:block}
+.sgs-resume b{color:var(--navy)}
+.sgs-resume span{font-size:.9rem}
+.sgs-resume-btns{display:flex;flex-wrap:wrap;gap:10px}
+.sgs-dims{list-style:none;padding:0;margin:26px 0;display:flex;flex-wrap:wrap;gap:8px}
+.sgs-dims li{font:600 .84rem/1 var(--head);color:var(--navy);border:1px solid var(--gold);border-radius:99px;padding:10px 14px;background:#fff}
+.sgs-facts{display:grid;grid-template-columns:repeat(3,1fr);background:var(--navy);border-radius:12px;padding:20px 8px;text-align:center;margin-bottom:22px}
+.sgs-facts b{display:block;font:700 1.6rem/1.1 var(--head);color:var(--gold)}
+.sgs-facts span{font-size:.8rem;color:#fff}
+.sgs-niches{display:grid;gap:14px;margin:34px 0 24px}
+.sgs-niche-card{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid #DCDDE2;border-radius:12px;padding:18px 20px;font:600 1rem/1.4 var(--head);color:var(--navy);cursor:pointer}
+.sgs-niche-card input{width:20px;height:20px;flex:none;accent-color:var(--navy)}
+.sgs-niche-card.selected{border-color:var(--gold);background:#FBF8F1}
+.sgs-dimq{font:400 italic 1.05rem/1.5 var(--serif);color:var(--text)}
+.sgs-q{font-size:clamp(1.35rem,3.2vw,1.9rem);line-height:1.3;margin:16px 0 22px}
+.sgs-example{background:#fff;border:1px solid #E4E2DC;border-radius:12px;padding:16px 18px;font-size:.96rem}
+.sgs-example b{display:block;font:600 .68rem/1 var(--head);letter-spacing:.16em;text-transform:uppercase;color:var(--gold-ink);margin-bottom:8px}
+/* Every question starts with five white boxes; only the chosen one turns navy */
+.sgs-scale{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:26px 0 20px}
+.sgs-scale-btn{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0;min-height:88px;padding:14px 4px;background:#fff;border:2px solid #C9CED8;border-radius:12px;color:var(--navy);cursor:pointer;font-family:var(--head);-webkit-tap-highlight-color:transparent}
+.sgs-scale-btn b{font-size:1.25rem}
+.sgs-scale-btn span{font-size:.74rem;line-height:1.2}
+@media (hover:hover){.sgs-scale-btn:hover{border-color:var(--gold)}}
+.sgs-scale-btn.selected{background:var(--navy);border-color:var(--navy);color:#fff}
+.sgs-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-top:1px solid #E4E2DC;padding:14px 0 calc(14px + env(safe-area-inset-bottom,0px))}
+.sgs-nav .wrap{display:flex;justify-content:space-between;gap:12px;width:100%}
+.sgs-nav .btn,.sgs-resume .btn{min-height:48px}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.sgs-hero{background:var(--navy)!important}
+.sgs-hero .h1{color:#fff}
+.sgs-hero .lede{color:#D5DCE6}
+.sgs-hero .eyebrow{background:rgba(255,255,255,.08);color:var(--gold)}
+.sgs-donut{position:relative;width:min(250px,70vw);margin:34px auto 22px}
+.sgs-donut svg{display:block;width:100%}
+.sgs-donut div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sgs-donut b{font:700 3.2rem/1 var(--head);color:#fff}
+.sgs-donut span{font-size:.86rem;color:#D5DCE6;margin-top:6px}
+.sgs-level{font:500 1.8rem/1.2 var(--serif);color:var(--gold)}
+.sgs-action{margin-top:24px}
+.sgs-radar{display:block;width:100%;max-width:560px;margin:30px auto 0}
+.sgs-radar text{font:600 14px var(--head);fill:var(--navy)}
+.sgs-bars{margin-top:36px;display:grid;gap:26px}
+.sgs-dim-row-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.sgs-dim-name,.sgs-dim-score{font:600 1rem/1.4 var(--head);color:var(--navy)}
+.sgs-dim-score{white-space:nowrap}
+.sgs-dim-tag{display:inline-block;font-size:.72rem;border-radius:99px;padding:4px 10px;margin-left:10px}
+.sgs-dim-track{height:10px;background:#E9EBEF;border-radius:10px;overflow:hidden}
+.sgs-dim-note{font-size:.9rem;margin-top:8px}
+.sgs-list{margin:0;padding-left:1.1em;display:grid;gap:10px}
+.sgs-more{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;margin-top:22px}
+.sgs-more a,.sgs-more button{background:none;border:0;padding:12px 0;font:600 .95rem/1.3 var(--head);color:var(--gold);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+@media (max-width:520px){
+  .sgs-scale{gap:6px}
+  .sgs-scale-btn{min-height:80px;padding:12px 1px}
+  .sgs-scale-btn span{font-size:.62rem}
+  .sgs-nav #sgsNextBtn{flex:1;justify-content:center}
+}
