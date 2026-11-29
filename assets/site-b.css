@@ -85,3 +85,11 @@ details{background:var(--faq);border:0!important;border-radius:12px;padding:0 20
 
 /* option switcher in the preview strip */
 .preview a{color:var(--navy);font-weight:700}
+
+/* Buttons: never squash the gold circle; on phones keep the label and price on one line */
+.btn .arr{flex:none}
+@media (max-width:480px){
+  .btn:has(.price){gap:10px;padding:0 16px;font-size:.8rem;letter-spacing:.02em;white-space:nowrap}
+  .btn .price{padding-left:10px;margin-left:0;gap:6px}
+  .btn:has(.price) .arr{display:none}
+}
