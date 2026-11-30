@@ -44,6 +44,23 @@ h3 a[href^="mailto:"],h3 a[href^="tel:"]{color:inherit;overflow-wrap:anywhere}
 .wbcover i{margin-top:14px;padding-top:14px;border-top:1px solid var(--gold);font:400 .95rem/1.4 var(--body)}
 .wbcover em{margin-top:auto;font:italic 500 1.1rem/1.2 var(--serif);color:var(--gold)}
 
+/* ABC Club form */
+.club .split>*{min-width:0}
+.club-card{padding:30px 26px;border:1px solid #E4E2DC;border-radius:16px;background:#fff;text-align:left}
+.club-form{display:grid;gap:16px}
+.club-form label{display:grid;gap:7px;font:600 .82rem/1.2 var(--head);color:var(--navy)}
+.club-form input{width:100%;min-width:0;min-height:50px;padding:12px 14px;border:1px solid #C9CED6;border-radius:10px;background:#fff;color:var(--navy);font:16px var(--body)}
+.club-form input:focus{border-color:var(--navy);outline:3px solid var(--gold);outline-offset:1px}
+.club-form .btn,.club-ok .btn{justify-content:center}
+.club-form .btn:disabled{opacity:.6;cursor:wait}
+.club-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.club-err{padding:12px 14px;border:1px solid var(--gold);border-radius:10px;background:#F7F0E0;color:var(--navy);font-size:.92rem}
+.club-fine{margin:0;font-size:.8rem;color:#5B6675;text-align:center}
+.club-ok h3{margin:0 0 10px}
+.club-ok p{margin:0 0 20px}
+.club-ok:focus{outline:none}
+.club [hidden]{display:none!important}
+
 /* videos */
 .vframe{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:var(--navy);scroll-margin-top:96px}
 .vframe a{display:block;height:100%}

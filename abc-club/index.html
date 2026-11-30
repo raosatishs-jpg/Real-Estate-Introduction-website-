@@ -36,7 +36,7 @@
   <div class="crumb"><a href="/">Home</a> / <span>The ABC Club</span></div>
   <span class="eyebrow">The ABC Club</span>
   <h1 class="h1">A Room of Serious Advisors. <span class="mark">Free to Join.</span></h1>
-  <p class="lede">The community of advisors learning and practising the Authority Before Contact body of work. One teaching a day. No selling.</p><div class="cta"><a class="btn" href="https://api.whatsapp.com/send/?phone=917996755513&text=I+have+been+recognised+for+my+work+%E2%80%94+but+I+am+still+not+being+chosen+the+way+I+should+be.+I+want+to+understand+how+to+change+that." target="_blank" rel="noopener">Join The ABC Club <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><span class="aside">Free · no pressure · leave at any time</span></div>
+  <p class="lede">The community of advisors learning and practising the Authority Before Contact body of work. One teaching a day. No selling.</p><div class="cta"><a class="btn" href="#join-club">Join The ABC Club <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><span class="aside">Free · no pressure · leave at any time</span></div>
 </div></section>
 <section class="mist"><div class="wrap c">
   <span class="eyebrow">What You Get</span>
@@ -58,7 +58,24 @@
     <div class="row rv"><div class="num">06</div><div><h3>Contribution</h3><p class="sub">Grow yourself. Lift others.</p></div></div>
   </div>
 </div></section>
-<section class="closing c"><div class="wrap">
+<section class="mist club" id="join-club"><div class="wrap split">
+  <div><span class="eyebrow">The ABC Club</span><h2 class="h2">Stay Connected. <span class="mark">Join the Club.</span></h2>
+    <p class="lede">One teaching a day, with serious peers. On WhatsApp.</p>
+    <p class="small">Free · no pressure · leave at any time</p></div>
+  <div class="club-card">
+    <form class="club-form" method="post" action="/api/club-join" novalidate>
+      <label>Full name<input type="text" name="name" autocomplete="name" maxlength="120" required></label>
+      <label>Email<input type="email" name="email" autocomplete="email" maxlength="180" required></label>
+      <label>Mobile number<input type="tel" name="phone" autocomplete="tel" maxlength="24" placeholder="+91 98XXX XXXXX" required></label>
+      <div class="club-hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="club-err" role="alert" hidden><span></span> <a href="https://api.whatsapp.com/send/?phone=917996755513&text=I+have+been+recognised+for+my+work+%E2%80%94+but+I+am+still+not+being+chosen+the+way+I+should+be.+I+want+to+understand+how+to+change+that." target="_blank" rel="noopener" hidden>Message Satish on WhatsApp</a></div>
+      <button class="btn" type="submit">Join The ABC Club</button>
+      <p class="club-fine">See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
+    </form>
+    <div class="club-ok" tabindex="-1" hidden><h3>One Last Step.</h3><p>We have your details. Message Satish on WhatsApp to join the Club.</p>
+      <a class="btn" href="https://api.whatsapp.com/send/?phone=917996755513&text=I+have+been+recognised+for+my+work+%E2%80%94+but+I+am+still+not+being+chosen+the+way+I+should+be.+I+want+to+understand+how+to+change+that." target="_blank" rel="noopener">Continue on WhatsApp</a></div>
+  </div>
+</div></section><section class="closing c"><div class="wrap">
   <span class="eyebrow">The Right Place to Start Costs Nothing</span>
   <p class="pull rv">“Authority is decided before you speak.”</p><div class="cite">Satish Rao</div>
   <p class="lede">The Authority Shift is where the work begins. One live session, a precise diagnosis, and The Standing Gap Score Workbook.</p>
