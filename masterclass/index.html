@@ -448,13 +448,6 @@ dialog .btn{width:100%;justify-content:center;margin-top:6px}
     <label for="mc_name">Full name<input type="text" id="mc_name" name="name" autocomplete="name" required></label>
     <label for="mc_whatsapp">WhatsApp number<input type="tel" id="mc_whatsapp" name="whatsapp" autocomplete="tel" placeholder="+91 98XXX XXXXX" required></label>
     <label for="mc_email">Email<input type="email" id="mc_email" name="email" autocomplete="email" required></label>
-    <label for="mc_niche">Your practice<select id="mc_niche" name="niche" required>
-      <option value="">Choose one</option>
-      <option value="real-estate">Luxury Residential Real Estate</option>
-      <option value="mutual-fund">HNI Mutual Fund Advisory</option>
-      <option value="insurance">Estate-Planning Insurance</option>
-      <option value="other">Other advisory practice</option>
-    </select></label>
     <div class="hp" aria-hidden="true"><label for="mc_website">Website<input type="text" id="mc_website" name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="err" id="reg-err" role="alert" hidden><span id="reg-err-msg"></span> <a id="reg-err-wa" target="_blank" rel="noopener" hidden>Message Satish on WhatsApp</a></div>
     <button class="btn" type="submit">Reserve My Free Seat <span class="price"><b>FREE</b><s>₹4,997</s></span><span class="arr"><svg><use href="#i-arrow"/></svg></span></button>
@@ -487,8 +480,8 @@ dialog .btn{width:100%;justify-content:center;margin-top:6px}
 
   var sending = false, submitBtn = form.querySelector('button[type=submit]'), submitHtml = submitBtn.innerHTML;
   var FIELD_ERRORS = {
-    name: 'Please check your name.', whatsapp: 'Please enter a valid WhatsApp number.',
-    email: 'Please enter a valid email address.', niche: 'Please choose your practice.'
+    name: 'Please check your name.', whatsapp: 'Please enter a 10-digit Indian mobile number. For any other number, reach us here:',
+    email: 'Please enter a valid email address.'
   };
   function showError(message, offerWhatsApp) {
     document.getElementById('reg-err-msg').textContent = message;
@@ -502,10 +495,10 @@ dialog .btn{width:100%;justify-content:center;margin-top:6px}
   function v(id) { return document.getElementById(id).value.trim(); }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var name = v('mc_name'), wa = v('mc_whatsapp'), email = v('mc_email'), niche = v('mc_niche'), d = wa.replace(/\D/g, '');
-    var m = !name ? 'Please enter your full name.' : (d.length < 10 || d.length > 15 || !/^[+()\d\s.-]+$/.test(wa)) ? 'Please enter a valid WhatsApp number.'
-      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Please enter a valid email address.' : !niche ? 'Please choose your practice.' : '';
-    if (m) { showError(m, false); return; }
+    var name = v('mc_name'), wa = v('mc_whatsapp'), email = v('mc_email'), badPhone = !/^[+()\d\s.-]+$/.test(wa) || !/^(?:\+91|0091|91|0)?[6-9]\d{9}$/.test(wa.replace(/[^\d+]/g, ''));
+    var m = !name ? 'Please enter your full name.' : badPhone ? FIELD_ERRORS.whatsapp
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Please enter a valid email address.' : '';
+    if (m) { showError(m, m === FIELD_ERRORS.whatsapp); return; }
     if (sending) return;
     err.hidden = true;
     setSending(true);
@@ -514,13 +507,13 @@ dialog .btn{width:100%;justify-content:center;margin-top:6px}
     fetch(REGISTER_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify((window.abcAddTags || function (x) { return x; })({ name: name, whatsapp: wa, email: email, niche: niche, website: v('mc_website') })),
+      body: JSON.stringify({ name: name, whatsapp: wa, email: email, website: v('mc_website') }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) { return { accepted: r.ok && d.ok === true, error: d.error }; });
     }).then(function (res) {
       if (!res.accepted) {
-        if (FIELD_ERRORS[res.error]) { showError(FIELD_ERRORS[res.error], false); return; }
+        if (FIELD_ERRORS[res.error]) { showError(FIELD_ERRORS[res.error], res.error === 'whatsapp'); return; }
         throw new Error('not accepted');
       }
       // Only now has the sign-up really been accepted
@@ -528,7 +521,7 @@ dialog .btn{width:100%;justify-content:center;margin-top:6px}
       var ok = document.getElementById('reg-ok');
       ok.hidden = false; ok.focus();
     }).catch(function () {
-      showError('We could not confirm your seat. Please try again in a minute, or reach us here:', true);
+      showError('We could not confirm your seat. Please do not submit the form again. Reach us here and we will check:', true);
     }).then(function () { clearTimeout(timer); setSending(false); });
   });
 })();
