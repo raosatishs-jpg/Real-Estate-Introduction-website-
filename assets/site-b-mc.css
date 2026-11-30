@@ -23,9 +23,9 @@ section{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear
 .pc,.dg,.gear,.q{box-shadow:none!important;border:1px solid #E4E2DC}
 .diag{box-shadow:none;border:1px solid #E4E2DC}
 .shift{border:1px solid #E4E2DC!important;border-radius:16px;padding:28px!important;margin-bottom:14px;background:#fff}
-section:has(.quotes){background:var(--navy);background-image:none}
-section:has(.quotes) .h2{color:#fff}
-section:has(.quotes) .eyebrow{background:rgba(255,255,255,.08);color:var(--gold)}
+section:has(.chats){background:var(--navy);background-image:none}
+section:has(.chats) .h2{color:#fff}
+section:has(.chats) .eyebrow{background:rgba(255,255,255,.08);color:var(--gold)}
 section:has(.quotes) .q{background:#0B2D57;border-color:rgba(255,255,255,.12)}
 section:has(.quotes) .q p{color:#fff!important}
 section:has(.quotes) .q b{color:var(--gold)}

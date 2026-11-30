@@ -2,63 +2,33 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/workbooks",
-      "destination": "/resources/",
-      "permanent": true
-    },
-    {
-      "source": "/workbooks/",
-      "destination": "/resources/",
-      "permanent": true
-    },
-    {
-      "source": "/testimonials",
-      "destination": "/",
-      "permanent": true
-    },
-    {
-      "source": "/testimonials/",
-      "destination": "/",
-      "permanent": true
-    },
-    {
       "source": "/resources/life-in-abundance",
-      "destination": "/resources/",
+      "destination": "/resources/the-abc-files/",
       "permanent": true
     },
     {
       "source": "/resources/life-in-abundance/",
-      "destination": "/resources/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/must-read-books-review",
-      "destination": "/resources/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/must-read-books-review/",
-      "destination": "/resources/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/the-abc-files",
-      "destination": "/resources/",
-      "permanent": true
-    },
-    {
-      "source": "/resources/the-abc-files/",
-      "destination": "/resources/",
+      "destination": "/resources/the-abc-files/",
       "permanent": true
     },
     {
       "source": "/resources/the-abundance-show",
-      "destination": "/resources/",
+      "destination": "/resources/the-abc-files/",
       "permanent": true
     },
     {
       "source": "/resources/the-abundance-show/",
-      "destination": "/resources/",
+      "destination": "/resources/the-abc-files/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/must-read-books-review",
+      "destination": "/resources/the-abc-files/",
+      "permanent": true
+    },
+    {
+      "source": "/resources/must-read-books-review/",
+      "destination": "/resources/the-abc-files/",
       "permanent": true
     },
     {

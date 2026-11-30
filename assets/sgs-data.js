@@ -26,7 +26,7 @@ window.SGS_DIMENSIONS = [
         'You are absent from the platforms your HNI clients actually use'
       ],
       rootCause: 'Absence from the channels where your ideal clients look when they are looking - and no consistent body of content that creates discoverability independent of referrals.',
-      remedy: 'Build the Bridge (Book 2, Layer 1 of the Stack). Specifically: establishing a Singular Signal - a visible, repeatable, market-facing expression of your Singular Position - and deploying it consistently where the right people are present.'
+      remedy: 'The Bridge (Book 2, Layer 1 of the Stack). Specifically: establishing a Singular Signal - a visible, repeatable, market-facing expression of your Singular Position - and deploying it consistently where the right people are present.'
     }
   },
   {
@@ -44,7 +44,7 @@ window.SGS_DIMENSIONS = [
         'You are remembered as pleasant - not as precise'
       ],
       rootCause: 'Absence of a Named Crossing - the advisor has not yet named their specific route, their specific story, their specific outcome in a way that becomes the referral language.',
-      remedy: 'Build the Bridge (Book 2, Part 3). Specifically: defining The Crossing, developing The Walk (a true client story by name, with specifics), and naming the Crossing so it carries the advisor’s identity into every external introduction.'
+      remedy: 'The Bridge (Book 2, Part 3). Specifically: defining The Crossing, developing The Walk (a true client story by name, with specifics), and naming the Crossing so it carries the advisor’s identity into every external introduction.'
     }
   },
   {
@@ -62,7 +62,7 @@ window.SGS_DIMENSIONS = [
         'Your introductory explanation takes more than 15 seconds'
       ],
       rootCause: 'The advisor has not yet found and stated their Singular Position - the one-sentence definition of uniqueness that removes them from the standard comparison category.',
-      remedy: 'The Trusted Advisor Method (Book 1) builds the identity that makes the Singular Position credible. Build the Bridge (Book 2) deploys it as the Singular Signal. The Workshop - Level 1: Authority Before Contact - is where both are found together.'
+      remedy: 'The Trusted Advisor Method (Book 1) builds the identity that makes the Singular Position credible. The Bridge (Book 2) deploys it as the Singular Signal. The Workshop - Level 1: Authority Before Contact - is where both are found together.'
     }
   },
   {
@@ -80,7 +80,7 @@ window.SGS_DIMENSIONS = [
         'Conversion rates are good in face-to-face but only after significant time invested per prospect'
       ],
       rootCause: 'The advisor has not yet built the pre-contact trust infrastructure - content, named outcomes, visible thinking - that allows a prospect to arrive at the first conversation already holding a picture of who the advisor is and how they think.',
-      remedy: 'Build the Bridge (Book 2) builds this infrastructure. Specifically: the Stuck Side that resonates, the Bright Side that attracts, and the Walk that proves the crossing holds. The Trusted Advisor Method (Book 1) ensures that when trust arrives pre-built, the conversation honours it.'
+      remedy: 'The Bridge (Book 2) builds this infrastructure. Specifically: the Stuck Side that resonates, the Bright Side that attracts, and the Walk that proves the crossing holds. The Trusted Advisor Method (Book 1) ensures that when trust arrives pre-built, the conversation honours it.'
     }
   },
   {
@@ -97,7 +97,7 @@ window.SGS_DIMENSIONS = [
         'Clients introduce you by category - broker, agent, MFD - not by the outcome you create',
         'You are called for transactions but not for guidance'
       ],
-      rootCause: 'Standing is the output of visibility + recognition + positioning + trust compounding over time. A gap in any upstream dimension produces a standing deficit. The advisor cannot claim standing they have not yet built.',
+      rootCause: 'Standing is the output of visibility + recognition + positioning + trust compounding over time. A gap in any upstream dimension produces a standing deficit. The advisor cannot claim standing they have not yet built - and cannot claim it until the market has been given the architecture to recognise it.',
       remedy: 'The full Authority Engine: Attract (The Bridge) → Trust (The Trusted Advisor Method) → Convert (The Decision Architecture). Standing is the cumulative result of the system working consistently - not a single tactic.'
     }
   }
