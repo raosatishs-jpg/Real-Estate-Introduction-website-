@@ -1,5 +1,20 @@
 /* Back-to-top button, ABC Club form and click-to-play videos. YouTube's player loads only after a click. */
 (function () {
+  // Ad-tracking (UTM) tags from the link that brought the visitor here. Kept only until this tab is closed.
+  var KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'], tags = {};
+  try { tags = JSON.parse(sessionStorage.getItem('abc_utm')) || {}; } catch (e) { /* storage is off */ }
+  var query = new URLSearchParams(location.search);
+  if (KEYS.some(function (k) { return query.get(k); })) {
+    tags = {};
+    KEYS.forEach(function (k) { tags[k] = (query.get(k) || '').slice(0, 150); });
+    try { sessionStorage.setItem('abc_utm', JSON.stringify(tags)); } catch (e) { /* storage is off */ }
+  }
+  // Adds the tags to a form's details. Both forms use this.
+  window.abcAddTags = function (data) {
+    KEYS.forEach(function (k) { data[k] = typeof tags[k] === 'string' ? tags[k] : ''; });
+    return data;
+  };
+
   var top = document.querySelector('.fab-top');
   if (top) {
     var show = function () { top.classList.toggle('show', (window.scrollY || 0) > 600); };
@@ -56,7 +71,8 @@
     club.addEventListener('submit', function (e) {
       e.preventDefault();
       if (sending) { return; }
-      var data = { name: val('name'), email: val('email'), phone: val('phone'), website: val('website'), page: location.pathname };
+      var data = { name: val('name'), email: val('email'), phone: val('phone'), website: val('website'), page: location.pathname,
+        page_title: document.title, referrer: document.referrer.split(/[?#]/)[0] }; // the referrer's query text is dropped for privacy
       var digits = data.phone.replace(/\D/g, '');
       var wrong = !data.name ? 'name' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ? 'email'
         : (digits.length < 10 || digits.length > 15 || !/^[+()\d\s.-]+$/.test(data.phone)) ? 'phone' : '';
@@ -67,7 +83,7 @@
       var ctrl = 'AbortController' in window ? new AbortController() : null;
       var timer = setTimeout(function () { if (ctrl) { ctrl.abort(); } }, 15000);
       fetch(club.getAttribute('action'), {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: ctrl ? ctrl.signal : undefined
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(window.abcAddTags(data)), signal: ctrl ? ctrl.signal : undefined
       }).then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) { return { ok: r.ok && d.ok === true, error: d.error }; });
       }).then(function (res) {

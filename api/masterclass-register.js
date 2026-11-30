@@ -8,6 +8,18 @@ function text(value, max) {
   return typeof value === 'string' ? value.trim().slice(0, max + 1) : '';
 }
 
+// Optional details. A leading = + - @ is removed so Google Sheets can't read the text as a formula.
+function plain(value, max) {
+  return (typeof value === 'string' ? value : '').replace(/[\u0000-\u001f]/g, ' ').replace(/^[\s=+\-@]+/, '').trim().slice(0, max);
+}
+function utm(body) {
+  const tags = {};
+  for (const k of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content']) tags[k] = plain(body[k], 150);
+  return tags;
+}
+// Same format as the old site, such as 2026-08-01T18:48:41+00:00
+const now = () => new Date().toISOString().slice(0, 19) + '+00:00';
+
 module.exports = async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   const fail = (status, error) => res.status(status).json({ ok: false, error });
@@ -30,14 +42,14 @@ module.exports = async function handler(req, res) {
   // Hidden field that only bots fill in: answer normally, but pass nothing on.
   if (text(body.website, 200)) return res.status(200).json({ ok: true });
 
-  const name = text(body.name, 120);
+  const name = plain(text(body.name, 120), 121);
   const whatsapp = text(body.whatsapp, 24);
   const email = text(body.email, 180);
   const niche = text(body.niche, 30);
   const digits = whatsapp.replace(/\D/g, '');
   if (!name || name.length > 120) return fail(400, 'name');
   if (whatsapp.length > 24 || !/^[+()\d\s.-]+$/.test(whatsapp) || digits.length < 10 || digits.length > 15) return fail(400, 'whatsapp');
-  if (email.length > 180 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, 'email');
+  if (email.length > 180 || !/^[A-Za-z0-9_][^\s@]*@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, 'email');
   if (!NICHES.includes(niche)) return fail(400, 'niche');
 
   let webhook;
@@ -52,9 +64,8 @@ module.exports = async function handler(req, res) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        name, whatsapp, email, niche,
-        _source_url: 'https://' + originHost + '/masterclass/',
-        submitted_at: new Date().toISOString()
+        // These names match the "Request for Master Class" workflow in Pabbly. Don't rename them.
+        timestamp: now(), name, whatsapp: digits, email, niche, ...utm(body)
       }),
       signal: AbortSignal.timeout(8000)
     });
