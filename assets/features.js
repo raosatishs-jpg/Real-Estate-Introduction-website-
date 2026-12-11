@@ -46,7 +46,16 @@
   var club = document.querySelector('.club-form');
   if (club) {
     var err = club.querySelector('.club-err'), btn = club.querySelector('button'), label = btn.textContent, sending = false;
-    var MESSAGES = { name: 'Please enter your full name.', email: 'Please enter a valid email address.', phone: 'Please enter a 10-digit Indian mobile number. For any other number, reach us here:' };
+    var MESSAGES = { name: 'Please enter your full name.', email: 'Please enter a valid email address.', phone: 'Please check your mobile number and country code. If it still does not work, reach us here:' };
+    // Same rules as the server (_sheet.js): India = 10-digit mobile; other countries = 6+ digits.
+    var phoneOk = function (cc, v) {
+    if (v.length > 24 || !/^[+()\d\s.-]+$/.test(v)) return false;
+    var d = v.replace(/\D/g, '');
+    if (cc === '91') return /^[6-9]\d{9}$/.test(d.replace(/^(?:0091|91|0)(?=\d{10}$)/, ''));
+    if (/^\s*(\+|00)/.test(v)) { d = d.replace(/^00/, ''); if (d.indexOf(cc) !== 0) return false; d = d.slice(cc.length); }
+    d = d.replace(/^0+/, '');
+    return d.length >= 6 && d.length + cc.length <= 15;
+  };
     var showError = function (message, offerWhatsApp) {
       err.querySelector('span').textContent = message;
       err.querySelector('a').hidden = !offerWhatsApp;
@@ -56,10 +65,10 @@
     club.addEventListener('submit', function (e) {
       e.preventDefault();
       if (sending) { return; }
-      var data = { name: val('name'), email: val('email'), phone: val('phone'), website: val('website'),
+      var data = { name: val('name'), email: val('email'), cc: club.elements.cc.value, phone: val('phone'), website: val('website'),
         page: location.href, title: document.title, referrer: document.referrer };
       var wrong = !data.name ? 'name' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ? 'email'
-        : (!/^[+()\d\s.-]+$/.test(data.phone) || !/^(?:\+91|0091|91|0)?[6-9]\d{9}$/.test(data.phone.replace(/[^\d+]/g, ''))) ? 'phone' : '';
+        : !phoneOk(data.cc, data.phone) ? 'phone' : '';
       if (wrong) { showError(MESSAGES[wrong], wrong === 'phone'); club.elements[wrong].focus(); return; }
       err.hidden = true;
       sending = btn.disabled = true;

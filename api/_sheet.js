@@ -13,11 +13,25 @@ function text(value, max) {
   return typeof value === 'string' ? value.trim().slice(0, max + 1) : '';
 }
 
-// Returns a 10-digit Indian mobile number, or '' if it isn't one.
-function indianMobile(value) {
-  if (value.length > 24 || !/^[+()\d\s.-]+$/.test(value)) return '';
-  const match = value.replace(/[^\d+]/g, '').match(/^(?:\+91|0091|91|0)?([6-9]\d{9})$/);
-  return match ? match[1] : '';
+// Country codes offered in the forms' dropdown (India first). Keep in step with the forms.
+const CODES = new Set(['91','971','1','44','65','61','966','974','968','965','973','64','60','852','49','27','254','977','94']);
+
+// Returns the number as "+<code> <national number>", or '' if it doesn't look valid.
+// India: a 10-digit mobile starting 6-9. Other countries: 6+ digits, 15 at most including the code.
+function phoneNumber(cc, value) {
+  if (!CODES.has(cc) || value.length > 24 || !/^[+()\d\s.-]+$/.test(value)) return '';
+  let d = value.replace(/\D/g, '');
+  if (cc === '91') {
+    d = d.replace(/^(?:0091|91|0)(?=\d{10}$)/, '');
+    return /^[6-9]\d{9}$/.test(d) ? '+91 ' + d : '';
+  }
+  if (/^\s*(\+|00)/.test(value)) {               // typed with an international prefix: it must match the dropdown
+    d = d.replace(/^00/, '');
+    if (d.indexOf(cc) !== 0) return '';
+    d = d.slice(cc.length);
+  }
+  d = d.replace(/^0+/, '');
+  return d.length >= 6 && d.length + cc.length <= 15 ? '+' + cc + ' ' + d : '';
 }
 
 // Keeps only the scheme, host and path of an address (drops anything after ? or #).
@@ -53,7 +67,7 @@ module.exports = function signUp(form, phoneField) {
 
     const name = text(body.name, 120).replace(/[\u0000-\u001f]/g, ' ');
     const email = text(body.email, 180);
-    const mobile = indianMobile(text(body[phoneField], 24));
+    const mobile = phoneNumber(text(body.cc, 4) || '91', text(body[phoneField], 24));
     if (!name || name.length > 120) return fail(400, 'name');
     if (email.length > 180 || !/^[A-Za-z0-9_][^\s@]*@[^\s@]+\.[^\s@]+$/.test(email)) return fail(400, 'email');
     if (!mobile) return fail(400, phoneField);

@@ -219,6 +219,7 @@ dialog label{display:grid;gap:7px;font:600 .8rem/1.2 var(--head);color:var(--nav
 dialog input,dialog select{font:16px var(--body);border:1px solid #DCDDE2;border-radius:12px;padding:13px 15px;min-height:52px;width:100%;background:var(--white);color:var(--ink);transition:border-color .2s,box-shadow .2s}
 dialog input:focus,dialog select:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 4px var(--gold-wash)}
 dialog .btn{width:100%;justify-content:center;margin-top:6px}
+.phone-row{display:flex;gap:8px}.phone-row select{width:auto;flex:0 0 auto;max-width:46%;padding-right:8px}.phone-row input{flex:1;min-width:0}
 .err{font:500 .86rem/1.4 var(--body);color:var(--navy);background:var(--mist);border-left:2px solid var(--gold);padding:10px 12px;border-radius:4px}
 .x{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;border:0;background:var(--mist);color:var(--navy);font-size:1.3rem;line-height:1;cursor:pointer}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
@@ -446,7 +447,7 @@ dialog .btn{width:100%;justify-content:center;margin-top:6px}
   <div class="dh"><span class="eyebrow">The Authority Shift · Free</span><h3 id="dlg-t">Reserve Your Seat</h3><p>Your workbook arrives by email on registration.</p></div>
   <form id="reg-form" novalidate>
     <label for="mc_name">Full name<input type="text" id="mc_name" name="name" autocomplete="name" required></label>
-    <label for="mc_whatsapp">WhatsApp number<input type="tel" id="mc_whatsapp" name="whatsapp" autocomplete="tel" placeholder="+91 98XXX XXXXX" required></label>
+    <label for="mc_whatsapp">WhatsApp number<span class="phone-row"><select id="mc_cc" name="cc" aria-label="Country code"><option value="91" selected>India +91</option><option value="971">UAE +971</option><option value="1">USA / Canada +1</option><option value="44">UK +44</option><option value="65">Singapore +65</option><option value="61">Australia +61</option><option value="966">Saudi Arabia +966</option><option value="974">Qatar +974</option><option value="968">Oman +968</option><option value="965">Kuwait +965</option><option value="973">Bahrain +973</option><option value="64">New Zealand +64</option><option value="60">Malaysia +60</option><option value="852">Hong Kong +852</option><option value="49">Germany +49</option><option value="27">South Africa +27</option><option value="254">Kenya +254</option><option value="977">Nepal +977</option><option value="94">Sri Lanka +94</option></select><input type="tel" id="mc_whatsapp" name="whatsapp" autocomplete="tel-national" maxlength="24" placeholder="98XXX XXXXX" required></span></label>
     <label for="mc_email">Email<input type="email" id="mc_email" name="email" autocomplete="email" required></label>
     <div class="hp" aria-hidden="true"><label for="mc_website">Website<input type="text" id="mc_website" name="website" tabindex="-1" autocomplete="off"></label></div>
     <div class="err" id="reg-err" role="alert" hidden><span id="reg-err-msg"></span> <a id="reg-err-wa" target="_blank" rel="noopener" hidden>Message Satish on WhatsApp</a></div>
@@ -480,7 +481,7 @@ dialog .btn{width:100%;justify-content:center;margin-top:6px}
 
   var sending = false, submitBtn = form.querySelector('button[type=submit]'), submitHtml = submitBtn.innerHTML;
   var FIELD_ERRORS = {
-    name: 'Please check your name.', whatsapp: 'Please enter a 10-digit Indian mobile number. For any other number, reach us here:',
+    name: 'Please check your name.', whatsapp: 'Please check your WhatsApp number and country code. If it still does not work, reach us here:',
     email: 'Please enter a valid email address.'
   };
   function showError(message, offerWhatsApp) {
@@ -493,9 +494,18 @@ dialog .btn{width:100%;justify-content:center;margin-top:6px}
     if (on) submitBtn.textContent = 'Reserving your seat…'; else submitBtn.innerHTML = submitHtml;
   }
   function v(id) { return document.getElementById(id).value.trim(); }
+  // Same rules as the server (_sheet.js): India = 10-digit mobile; other countries = 6+ digits.
+  var phoneOk = function (cc, v) {
+    if (v.length > 24 || !/^[+()\d\s.-]+$/.test(v)) return false;
+    var d = v.replace(/\D/g, '');
+    if (cc === '91') return /^[6-9]\d{9}$/.test(d.replace(/^(?:0091|91|0)(?=\d{10}$)/, ''));
+    if (/^\s*(\+|00)/.test(v)) { d = d.replace(/^00/, ''); if (d.indexOf(cc) !== 0) return false; d = d.slice(cc.length); }
+    d = d.replace(/^0+/, '');
+    return d.length >= 6 && d.length + cc.length <= 15;
+  };
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    var name = v('mc_name'), wa = v('mc_whatsapp'), email = v('mc_email'), badPhone = !/^[+()\d\s.-]+$/.test(wa) || !/^(?:\+91|0091|91|0)?[6-9]\d{9}$/.test(wa.replace(/[^\d+]/g, ''));
+    var name = v('mc_name'), wa = v('mc_whatsapp'), email = v('mc_email'), cc = document.getElementById('mc_cc').value, badPhone = !phoneOk(cc, wa);
     var m = !name ? 'Please enter your full name.' : badPhone ? FIELD_ERRORS.whatsapp
       : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Please enter a valid email address.' : '';
     if (m) { showError(m, m === FIELD_ERRORS.whatsapp); return; }
@@ -507,7 +517,7 @@ dialog .btn{width:100%;justify-content:center;margin-top:6px}
     fetch(REGISTER_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name, whatsapp: wa, email: email, website: v('mc_website'),
+      body: JSON.stringify({ name: name, cc: cc, whatsapp: wa, email: email, website: v('mc_website'),
         page: location.href, title: document.title, referrer: document.referrer }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
