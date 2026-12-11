@@ -3,10 +3,9 @@
 //
 // Set these ONLY in Vercel > Settings > Environment Variables. Never put the key in this file (the GitHub repo is public):
 //   TAGMANGO_API_KEY         private; it can also remove customers' access
-//   TAGMANGO_MASTERCLASS_ID  ID of the free, content-free "Masterclass Registrations" mango
-//   TAGMANGO_CLUB_ID         ID of the free, content-free "ABC Club Enquiries" mango
+//   TAGMANGO_LEADS_ID        ID of the one free, content-free "Website Leads" mango (TagMango is used only as the CRM)
 //
-// TagMango adds each person as a customer of that mango and gives them access to it. Never use a paid mango
+// Both forms send every lead to that one mango. TagMango's API needs a mango ID; it adds each person as a customer of that mango and gives them access to it. Never use a paid mango
 // or one with Academy content. It answers { ok: true } only after TagMango confirms. Personal details are never logged.
 // It never retries by itself: after a timeout, TagMango may already have added the person.
 const ENDPOINT = 'https://api-prod-new.tagmango.com/integration/action/migrate-user';
