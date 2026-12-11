@@ -1,2 +1,2 @@
-// Masterclass sign-up (Vercel Function). The checks, settings and TagMango request are in _tagmango.js.
-module.exports = require('./_tagmango')('masterclass-register', 'TAGMANGO_LEADS_ID', 'whatsapp');
+// Masterclass page sign-up (Vercel Function). The checks and the Google Sheet request are in _sheet.js.
+module.exports = require('./_sheet')('Masterclass page', 'whatsapp');

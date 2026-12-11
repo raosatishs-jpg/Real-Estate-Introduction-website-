@@ -42,7 +42,7 @@
     if (box.top < 0 || box.top > window.innerHeight * 0.5) { stage.scrollIntoView({ block: 'start' }); }
   });
 
-  // ABC Club form: "done" shows only after TagMango has confirmed the sign-up
+  // ABC Club form: "done" shows only after the Google Sheet has confirmed the sign-up
   var club = document.querySelector('.club-form');
   if (club) {
     var err = club.querySelector('.club-err'), btn = club.querySelector('button'), label = btn.textContent, sending = false;
@@ -56,7 +56,8 @@
     club.addEventListener('submit', function (e) {
       e.preventDefault();
       if (sending) { return; }
-      var data = { name: val('name'), email: val('email'), phone: val('phone'), website: val('website') };
+      var data = { name: val('name'), email: val('email'), phone: val('phone'), website: val('website'),
+        page: location.href, title: document.title, referrer: document.referrer };
       var wrong = !data.name ? 'name' : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ? 'email'
         : (!/^[+()\d\s.-]+$/.test(data.phone) || !/^(?:\+91|0091|91|0)?[6-9]\d{9}$/.test(data.phone.replace(/[^\d+]/g, ''))) ? 'phone' : '';
       if (wrong) { showError(MESSAGES[wrong], wrong === 'phone'); club.elements[wrong].focus(); return; }

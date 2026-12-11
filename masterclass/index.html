@@ -507,7 +507,8 @@ dialog .btn{width:100%;justify-content:center;margin-top:6px}
     fetch(REGISTER_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name: name, whatsapp: wa, email: email, website: v('mc_website') }),
+      body: JSON.stringify({ name: name, whatsapp: wa, email: email, website: v('mc_website'),
+        page: location.href, title: document.title, referrer: document.referrer }),
       signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) { return { accepted: r.ok && d.ok === true, error: d.error }; });
