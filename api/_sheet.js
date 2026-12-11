@@ -66,7 +66,7 @@ module.exports = function signUp(form, phoneField) {
 
     const url = (process.env.SHEET_WEBHOOK_URL || '').trim();
     const secret = (process.env.SHEET_SECRET || '').trim();
-    if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(url) || secret.length < 16) {
+    if (!/^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/.test(url) || secret.length < 16) {
       console.error(form + ': SHEET_WEBHOOK_URL or SHEET_SECRET is missing or invalid');
       return fail(503, 'not_configured');
     }
@@ -83,7 +83,8 @@ module.exports = function signUp(form, phoneField) {
       const host = new URL(reply.url).host;
       const data = await reply.json().catch(() => null);
       if (!reply.ok || !/(^|\.)(googleusercontent\.com|google\.com)$/.test(host) || !data || data.ok !== true) {
-        console.error(form + ': the sheet did not confirm the sign-up (status ' + reply.status + ')');
+        console.error(form + ': the sheet did not confirm the sign-up (status ' + reply.status + ', from ' + host + ', ' +
+          (data ? 'it said ok=' + data.ok : 'not a JSON reply: is the web app set to Anyone, and is the URL the /exec one?') + ')');
         return fail(502, 'delivery_failed');
       }
     } catch (e) {
