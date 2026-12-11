@@ -66,7 +66,7 @@ module.exports = function signUp(form, phoneField) {
 
     const url = (process.env.SHEET_WEBHOOK_URL || '').trim();
     const secret = (process.env.SHEET_SECRET || '').trim();
-    if (!/^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/.test(url) || secret.length < 16) {
+    if (!/^https:\/\/script\.google\.com\/(?:a\/macros\/[\w.-]+|macros)\/s\/[\w-]+\/exec$/.test(url) || secret.length < 8) {
       console.error(form + ': SHEET_WEBHOOK_URL or SHEET_SECRET is missing or invalid');
       return fail(503, 'not_configured');
     }
