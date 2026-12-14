@@ -133,7 +133,7 @@
           '<span class="sgs-dim-score" style="color:' + tier.text + '">' + score + ' / 25</span>' +
         '</div>' +
         '<div class="sgs-dim-track"><div class="sgs-dim-fill" style="background:' + tier.color + '"></div></div>' +
-        '<p class="sgs-dim-note">' + tier.note + '</p>';
+        '<p class="sgs-dim-note">' + (tier.label === 'Developing' && d.mid ? 'Developing - ' + d.mid : tier.note) + '</p>';
       dimWrap.appendChild(row);
       // animate width after insert
       var fill = row.querySelector('.sgs-dim-fill');

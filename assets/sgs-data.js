@@ -17,6 +17,7 @@ window.SGS_DIMENSIONS = [
     question: 'Do enough of the right people know you exist - and can they find you without a referral?',
     low: 'Your market cannot find you independently. You are entirely dependent on referrals. Every new prospect conversation requires someone else to initiate the introduction.',
     high: 'Prospects can find you, consume your thinking, and arrive at conversations with context. You are partially replacing referral dependency with structural visibility.',
+    mid: 'Some prospects find you without a referral, but not reliably. Your presence is real but inconsistent. One steady rhythm in the place where your ideal clients already look would turn occasional discovery into a habit.',
     gap: {
       title: 'The Visibility Gap',
       question: 'Do enough of the right people know you exist - without a referral being required?',
@@ -26,7 +27,7 @@ window.SGS_DIMENSIONS = [
         'You are absent from the platforms your HNI clients actually use'
       ],
       rootCause: 'Absence from the channels where your ideal clients look when they are looking - and no consistent body of content that creates discoverability independent of referrals.',
-      remedy: 'The Bridge (Book 2, Layer 1 of the Stack). Specifically: establishing a Singular Signal - a visible, repeatable, market-facing expression of your Singular Position - and deploying it consistently where the right people are present.'
+      remedy: 'The Bridge (Book 2), which lives at Layers 1 and 2 of the Full Authority Stack. Specifically: establishing a Singular Signal (Book 2, Part 10): a visible, repeatable, market-facing expression of your Singular Position, deployed consistently where the right people are present.'
     }
   },
   {
@@ -35,6 +36,7 @@ window.SGS_DIMENSIONS = [
     question: 'When people hear your name, do they remember something specific - and can they describe it to someone else?',
     low: 'Prospects have nothing specific to remember about you. When they refer you, they say ‘good broker/advisor’ - which produces prospects who arrive with no particular expectation and compare you to everyone.',
     high: 'Your name carries a specific, repeatable association. Referrals are precise. Prospects arrive pre-positioned. Reconnection happens without prompting.',
+    mid: 'Some people can say what you are known for, but they do not all say the same thing. Referrals are partly precise. One named outcome, repeated until it sticks, would sharpen what people remember.',
     gap: {
       title: 'The Recognition Gap',
       question: 'When people hear your name, does something specific come to mind - and can they describe it to someone else?',
@@ -44,7 +46,7 @@ window.SGS_DIMENSIONS = [
         'You are remembered as pleasant - not as precise'
       ],
       rootCause: 'Absence of a Named Crossing - the advisor has not yet named their specific route, their specific story, their specific outcome in a way that becomes the referral language.',
-      remedy: 'The Bridge (Book 2, Part 3). Specifically: defining The Crossing, developing The Walk (a true client story by name, with specifics), and naming the Crossing so it carries the advisor’s identity into every external introduction.'
+      remedy: 'The Bridge (Book 2, Parts 6 to 8). Specifically: defining The Crossing, developing The Walk (a true client story by name, with specifics), and naming the Crossing so it carries the advisor’s identity into every external introduction.'
     }
   },
   {
@@ -53,6 +55,7 @@ window.SGS_DIMENSIONS = [
     question: 'Is it immediately clear who you are for, what you stand for, and why someone should choose you over any alternative?',
     low: 'Your positioning is generic. Prospects compare you to others because there is no visible reason not to. You are in the same mental category as every other advisor in your field.',
     high: 'Your positioning is precise and self-selective. The right prospects recognise themselves in your language. The wrong prospects self-deselect before reaching you.',
+    mid: 'Your positioning is partly clear. The right prospects often recognise themselves, but others still compare you with other advisors. One sharper sentence about who you serve and what you stand for would close much of the remaining gap.',
     gap: {
       title: 'The Positioning Gap',
       question: 'Is it immediately, unmistakably clear who you are for, what problem you solve, and why someone should choose you over any alternative?',
@@ -62,7 +65,7 @@ window.SGS_DIMENSIONS = [
         'Your introductory explanation takes more than 15 seconds'
       ],
       rootCause: 'The advisor has not yet found and stated their Singular Position - the one-sentence definition of uniqueness that removes them from the standard comparison category.',
-      remedy: 'The Trusted Advisor Method (Book 1) builds the identity that makes the Singular Position credible. The Bridge (Book 2) deploys it as the Singular Signal. The Workshop - Level 1: Authority Before Contact - is where both are found together.'
+      remedy: 'The Bridge (Book 2, Part 8) is where your Singular Position is defined, and Part 10 shows how to deploy it as the Singular Signal. The Trusted Advisor Method (Book 1, Phase 1) adds your Signature Authority Statement and the identity that makes the position credible. The Authority Shift Masterclass introduces the Singular Position as its first shift, Attract.'
     }
   },
   {
@@ -71,6 +74,7 @@ window.SGS_DIMENSIONS = [
     question: 'Do prospects arrive at conversations already trusting you - or does trust have to be built from scratch every time?',
     low: 'Every prospect arrives as a stranger. Trust is built from zero in every conversation. Your conversion depends entirely on your performance in the room - nothing happens before you speak.',
     high: 'Prospects arrive pre-warmed. Trust is established before the meeting begins. Conversations start from a different position - you are confirming a decision, not building a case.',
+    mid: 'Some prospects arrive with a picture of you, others still start from zero. Trust is built partly before the meeting and partly in it. Content that shows your thinking, and conversations where you guide instead of prove, would move more of it forward.',
     gap: {
       title: 'The Trust Gap',
       question: 'Do prospects arrive at conversations already trusting you - or does trust have to be built from scratch every time you meet someone new?',
@@ -80,7 +84,7 @@ window.SGS_DIMENSIONS = [
         'Conversion rates are good in face-to-face but only after significant time invested per prospect'
       ],
       rootCause: 'The advisor has not yet built the pre-contact trust infrastructure - content, named outcomes, visible thinking - that allows a prospect to arrive at the first conversation already holding a picture of who the advisor is and how they think.',
-      remedy: 'The Bridge (Book 2) builds this infrastructure. Specifically: the Stuck Side that resonates, the Bright Side that attracts, and the Walk that proves the crossing holds. The Trusted Advisor Method (Book 1) ensures that when trust arrives pre-built, the conversation honours it.'
+      remedy: 'The Bridge (Book 2) builds the pre-contact side (Q16, Q19, Q20): the Stuck Side that resonates, the Bright Side that attracts, and the Walk that proves the crossing holds. The Trusted Advisor Method (Book 1, Phase 2, Advisor-Led Conversations) closes the in-conversation side (Q17, Q18): conversations where the client thinks alongside you and you never need to prove yourself mid-conversation.'
     }
   },
   {
@@ -89,6 +93,7 @@ window.SGS_DIMENSIONS = [
     question: 'Are you being valued - financially, professionally, and in the rooms that matter - in proportion to the work you actually do?',
     low: 'Your standing does not match your competence. You are being negotiated with, treated as a vendor, and introduced as a broker or agent. The gap between what you deliver and how the market sees you is significant.',
     high: 'Your standing is beginning to match your competence. Clients introduce you at the right level. Fee conversations are short. You are sought out, not just called when a transaction is ready.',
+    mid: 'Your standing is uneven. Some clients treat you as their advisor and accept your fee without negotiation, others still treat you as a vendor. The gap is closing in places. Consistency across all five dimensions is what makes it hold everywhere.',
     gap: {
       title: 'The Standing Gap (Value Dimension)',
       question: 'Are you being valued - financially, professionally, and in the rooms that matter - in proportion to what you actually deliver?',
@@ -217,7 +222,7 @@ window.SGS_QUESTIONS = [
       MF:  '‘I am the only MF advisor in this region who works exclusively with business-owner families managing wealth across two generations - not schemes, family decisions.’',
       INS: '‘I am the only insurance specialist who designs estate-protection instruments the family CA actively endorses - because I designed them to solve a problem the CA cannot solve alone.’'
     },
-    meaning: 'If you cannot state this in one sentence without hesitating, your Singular Position has not yet been found. The Workshop exists to find it.'
+    meaning: 'If you cannot state this in one sentence without hesitating, your Singular Position has not yet been found. The Authority Shift Masterclass shows you how to build it.'
   },
   {
     id: 'q12', dim: 'positioning',
@@ -368,7 +373,7 @@ window.SGS_QUESTIONS = [
 // Section 5 - total-score interpretation bands
 window.SGS_LEVELS = [
   { min: 25,  max: 49,  level: 'Invisible Advisor',  focus: 'Visibility - be seen. You are underdetected by your market.', action: 'Start publishing consistently. One post per week about a problem your ideal client faces. No names. No pitching. Just your thinking.' },
-  { min: 50,  max: 74,  level: 'Emerging Advisor',    focus: 'Recognition & Positioning - be remembered for something specific.', action: 'Define your Singular Position. Write your Signature Authority Statement. Work through The Workshop.' },
+  { min: 50,  max: 74,  level: 'Emerging Advisor',    focus: 'Recognition & Positioning - be remembered for something specific.', action: 'Define your Singular Position. Write your Signature Authority Statement. Attend The Authority Shift Masterclass.' },
   { min: 75,  max: 99,  level: 'Recognised Advisor',  focus: 'Authority Assets - build proof of your standing in the market.', action: 'Develop a Named Crossing. Begin building The Bridge between your Stuck Side and your Bright Side.' },
   { min: 100, max: 114, level: 'Respected Advisor',   focus: 'Scaling Recognition - let the work do the introduction before you speak.', action: 'Invest in The Authority Engine. Your warm network is a Dormant Asset. It is time to activate it.' },
   { min: 115, max: 125, level: 'Trusted Advisor',     focus: 'Compounding Authority - the right clients arrive already convinced.', action: 'Deepen your positioning for your ideal HNI segment. Your Bridge is working. Protect the identity that made it work.' }
