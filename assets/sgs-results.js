@@ -51,6 +51,12 @@
     return   { color: TIER_HIGH, text: TIER_HIGH, label: 'Strong',     note: 'Strong - this dimension is working in your favour.' };
   }
 
+  // The workbook's own paragraph for this dimension and score band (1-10 low, 11-15 mid, 16-25 high)
+  function dimNote(tier, d) {
+    var text = tier.label === 'Low' ? d.low : tier.label === 'Developing' ? d.mid : d.high;
+    return text ? tier.label + ' - ' + text : tier.note;
+  }
+
   function hexToRgba(hex, a) {
     var n = parseInt(hex.slice(1), 16);
     return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
@@ -133,7 +139,7 @@
           '<span class="sgs-dim-score" style="color:' + tier.text + '">' + score + ' / 25</span>' +
         '</div>' +
         '<div class="sgs-dim-track"><div class="sgs-dim-fill" style="background:' + tier.color + '"></div></div>' +
-        '<p class="sgs-dim-note">' + (tier.label === 'Developing' && d.mid ? 'Developing - ' + d.mid : tier.note) + '</p>';
+        '<p class="sgs-dim-note">' + dimNote(tier, d) + '</p>';
       dimWrap.appendChild(row);
       // animate width after insert
       var fill = row.querySelector('.sgs-dim-fill');
